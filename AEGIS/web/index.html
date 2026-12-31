@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#131209">
+  <meta name="description" content="A local view of AEGIS projects, tasks, decisions, and daily priorities.">
+  <title>AEGIS | Your local command centre</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f2e9;
+      --muted: #aaa99f;
+      --quiet: #77776f;
+      --base: #131209;
+      --surface: #181818;
+      --raised: #1f1f1f;
+      --raised-2: #272727;
+      --line: #313131;
+      --accent: #d6ef82;
+      --accent-ink: #202515;
+      --warning: #e6c77a;
+      --danger: #e59b88;
+      --font: Manrope, "Segoe UI", sans-serif;
+      --mono: "Cascadia Code", Consolas, monospace;
+      --space-25: 2px;
+      --space-50: 4px;
+      --space-75: 8px;
+      --space-100: 12px;
+      --space-200: 16px;
+      --space-300: 24px;
+      --space-400: 32px;
+      --space-500: 40px;
+      --space-600: 48px;
+      --space-700: 64px;
+      --space-800: 80px;
+      --space-900: 96px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --curve: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      background: var(--base);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 24px;
+      text-wrap: pretty;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .skip-link {
+      position: absolute; left: 16px; top: 16px; z-index: 20;
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      background: var(--accent); color: var(--accent-ink);
+      transform: translateY(-160%); transition: transform 500ms var(--curve);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 12px; z-index: 10;
+      width: min(1200px, calc(100% - 32px)); margin: 12px auto 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 8px 12px 8px 16px; border: 1px solid var(--line);
+      border-radius: var(--radius-xl); background: var(--surface);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px;
+      border-radius: 12px; background: var(--accent); color: var(--accent-ink);
+      font-size: 14px; font-weight: 700; letter-spacing: -.04em;
+    }
+    .brand-name { font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: .08em; }
+    .brand-note { color: var(--muted); font-size: 12px; line-height: 16px; }
+    .nav { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .nav a { transition: color 300ms var(--curve); }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+    .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 16px; border: 1px solid transparent;
+      border-radius: var(--radius-md); background: var(--accent); color: var(--accent-ink);
+      font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer;
+      transition: background 300ms var(--curve), color 300ms var(--curve), opacity 300ms var(--curve), transform 300ms var(--curve);
+    }
+    .button:hover { background: #e4f5ad; }
+    .button:active { transform: scale(.98); }
+    .button:disabled { opacity: .65; cursor: wait; }
+    .button-quiet { min-height: 44px; padding: 8px 12px; border-color: var(--line); background: var(--raised); color: var(--ink); font-size: 14px; line-height: 20px; }
+    .button-quiet:hover { background: var(--raised-2); }
+    .hero { padding: 96px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); gap: 64px; align-items: center; }
+    .eyebrow, .section-kicker {
+      color: var(--accent); font-family: var(--mono); font-size: 12px; line-height: 16px;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .heading-1 { max-width: 680px; margin: 16px 0 24px; font-size: 60px; line-height: 60px; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
+    .hero-title {
+      color: transparent; background: linear-gradient(90deg, #fff 0%, #9b9b9b 100%);
+      background-clip: text; -webkit-background-clip: text;
+    }
+    .body-3 { max-width: 600px; color: var(--muted); font-size: 16px; line-height: 24px; font-weight: 400; }
+    .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+    .proof-line { margin-top: 24px; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .proof-line strong { color: var(--ink); font-weight: 500; }
+    .snapshot {
+      padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-xl);
+      background: var(--surface); box-shadow: 0 24px 72px rgb(0 0 0 / 22%);
+    }
+    .snapshot-head, .section-head, .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .caption-4 { color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; }
+    .title-2 { margin: 4px 0 0; font-size: 18px; line-height: 28px; font-weight: 500; }
+    .live-dot { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; line-height: 16px; }
+    .live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .snapshot-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .mini-stat { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--raised); }
+    .mini-stat strong { display: block; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.03em; }
+    .mini-stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 16px; }
+    .snapshot-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 20px; }
+    .snapshot-note strong { color: var(--ink); font-weight: 500; }
+    .dashboard { padding: 64px 0 80px; border-top: 1px solid var(--line); }
+    .section-head { align-items: end; margin-bottom: 24px; }
+    .heading-3 { margin: 8px 0 0; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+    .section-desc { max-width: 520px; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .updated { margin: 0; color: var(--quiet); font-family: var(--mono); font-size: 12px; line-height: 16px; text-align: right; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .7fr); gap: 16px; align-items: start; }
+    .panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+    .panel-pad { padding: 24px; }
+    .panel-head { align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .panel-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+    .panel-meta { color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 16px; }
+    .project-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .project-table th { padding: 12px 16px; color: var(--quiet); font-size: 12px; line-height: 16px; font-weight: 500; }
+    .project-table td { padding: 16px; border-top: 1px solid var(--line); vertical-align: top; font-size: 14px; line-height: 20px; }
+    .project-table th:first-child, .project-table td:first-child { padding-left: 24px; }
+    .project-name { display: block; color: var(--ink); font-weight: 500; }
+    .project-id { display: block; margin-top: 4px; color: var(--quiet); font-family: var(--mono); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+    .pill { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 8px; border-radius: 999px; background: var(--raised-2); color: var(--muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+    .pill-review { background: rgb(230 199 122 / 12%); color: var(--warning); }
+    .empty { padding: 24px; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 500; }
+    .stack { display: grid; gap: 16px; }
+    .task-list { display: grid; }
+    .task-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 16px 24px; border-top: 1px solid var(--line); }
+    .task-title { font-size: 14px; line-height: 20px; font-weight: 500; }
+    .task-meta { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 16px; }
+    .briefing-panel { scroll-margin-top: 96px; }
+    .briefing-copy { max-height: 380px; overflow: auto; padding: 20px 24px; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .briefing-copy strong { color: var(--ink); }
+    .data-footnote { margin: 0; padding: 12px 24px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 12px; line-height: 16px; }
+    .status-message { min-height: 20px; margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 16px; }
+    .error-message { padding: 16px 24px; color: var(--danger); font-size: 14px; line-height: 20px; }
+    .tagline { padding: 80px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .tagline-inner { max-width: 840px; }
+    .tagline h2 { margin: 16px 0 0; font-size: 48px; line-height: 48px; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
+    .tagline-line { display: block; }
+    .reveal-word { display: inline-block; margin-right: .22em; opacity: .3; transition: opacity 700ms var(--curve); }
+    .reveal-word.is-visible { opacity: 1; }
+    .benefits { padding: 80px 0; }
+    .benefit-list { display: block; margin-top: 40px; border-top: 1px solid var(--line); }
+    .benefit { display: grid; grid-template-columns: minmax(120px, .5fr) minmax(220px, .8fr) minmax(0, 1.2fr); gap: 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .benefit-index { color: var(--accent); font-family: var(--mono); font-size: 12px; line-height: 16px; }
+    .heading-5 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; }
+    .benefit p { margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .how { padding: 64px 0 80px; border-top: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+    .step { display: flex; gap: 16px; align-items: flex-start; }
+    .step-no { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-family: var(--mono); font-size: 12px; line-height: 16px; }
+    .step h3 { margin: 0 0 8px; font-size: 16px; line-height: 24px; font-weight: 600; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .trust { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--raised); }
+    .trust p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .faq { padding: 64px 0 80px; border-top: 1px solid var(--line); }
+    .faq-list { margin-top: 32px; border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { min-height: 56px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; cursor: pointer; list-style: none; font-size: 16px; line-height: 24px; font-weight: 500; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-family: var(--mono); font-size: 20px; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 760px; margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .final-cta { padding: 64px 0 80px; border-top: 1px solid var(--line); text-align: center; }
+    .final-cta .heading-3 { margin-bottom: 24px; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--quiet); font-size: 12px; line-height: 16px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-row p { margin: 0; }
+    .loading-shimmer { animation: breathe 1200ms cubic-bezier(.22, 1, .36, 1) infinite alternate; }
+    @keyframes breathe { from { opacity: .45; } to { opacity: .85; } }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .snapshot { max-width: 680px; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .benefit-list, .steps { gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 80px; }
+      .wrap { width: min(100% - 32px, 560px); }
+      .topbar { top: 8px; width: calc(100% - 16px); margin-top: 8px; flex-wrap: wrap; gap: 8px 16px; border-radius: var(--radius-lg); }
+      .brand { flex: 1; }
+      .nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; padding: 8px 4px 4px; font-size: 12px; line-height: 16px; }
+      .topbar .button { min-height: 40px; padding: 8px 12px; font-size: 12px; line-height: 16px; }
+      .hero { padding: 64px 0 48px; }
+      .hero-grid { gap: 32px; }
+      .heading-1 { margin: 16px 0; font-size: 48px; line-height: 48px; }
+      .hero-actions { margin-top: 24px; }
+      .snapshot { padding: 16px; }
+      .snapshot-stats { gap: 8px; }
+      .mini-stat { padding: 12px; }
+      .mini-stat strong { font-size: 20px; line-height: 28px; }
+      .mini-stat span { font-size: 12px; line-height: 16px; }
+      .dashboard { padding: 48px 0 64px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .updated { text-align: left; }
+      .heading-3 { font-size: 30px; line-height: 36px; }
+      .panel-head { padding: 16px; }
+      .project-table { min-width: 600px; }
+      .table-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+      .project-table th:first-child, .project-table td:first-child { padding-left: 16px; }
+      .project-table td, .project-table th { padding-inline: 12px; }
+      .task-item { padding-inline: 16px; }
+      .briefing-copy { padding: 16px; }
+      .tagline { padding: 64px 0; }
+      .tagline h2 { font-size: 36px; line-height: 40px; }
+      .benefits { padding: 64px 0; }
+      .benefit-list, .steps { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+      .benefit { grid-template-columns: 1fr; gap: 8px; }
+      .how, .faq { padding: 48px 0 64px; }
+      .final-cta { padding: 48px 0 64px; text-align: left; }
+      .footer-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal-word { opacity: 1; }
+      .skip-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar" aria-label="AEGIS navigation">
+    <a class="brand" href="#top" aria-label="AEGIS overview">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span><span class="brand-name">AEGIS</span><br><span class="brand-note">Local command centre</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#dashboard" aria-current="page">Overview</a>
+      <a href="#projects">Projects</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#about">How it works</a>
+    </nav>
+    <a class="button button-quiet" href="#briefing">Today's briefing</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Your workspace, in view</p>
+          <h1 class="heading-1 hero-title" id="hero-title">Keep your work in view.</h1>
+          <p class="body-3">Projects, tasks, and decisions you have actually recorded, with missing information left visible.</p>
+          <div class="hero-actions">
+            <a class="button" href="#briefing">Show today's briefing</a>
+          </div>
+          <p class="proof-line" id="proof-line" aria-live="polite">Reading the current workspace records…</p>
+        </div>
+        <aside class="snapshot" aria-label="Workspace snapshot">
+          <div class="snapshot-head">
+            <div><p class="caption-4">Workspace snapshot</p><h2 class="title-2">What is on record</h2></div>
+            <span class="live-dot">Local view</span>
+          </div>
+          <div class="snapshot-stats" id="snapshot-stats" aria-live="polite">
+            <div class="mini-stat loading-shimmer"><strong>…</strong><span>Projects</span></div>
+            <div class="mini-stat loading-shimmer"><strong>…</strong><span>Tasks</span></div>
+            <div class="mini-stat loading-shimmer"><strong>…</strong><span>Decisions</span></div>
+          </div>
+          <p class="snapshot-note" id="snapshot-note">Loading verified workspace data.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">Live workspace</p><h2 class="heading-3" id="dashboard-title">Your records, at a glance</h2><p class="section-desc">This view reads the existing AEGIS registries. It does not change them.</p></div>
+          <div><button class="button button-quiet" id="refresh" type="button">Refresh records</button><p class="updated" id="refreshed-at">Not loaded yet</p></div>
+        </div>
+        <p class="status-message" id="load-status" role="status" aria-live="polite">Loading local records.</p>
+        <div class="dashboard-grid">
+          <section class="panel" id="projects" aria-labelledby="projects-title">
+            <div class="panel-head"><h3 class="panel-title" id="projects-title">Project register</h3><span class="panel-meta" id="project-count">Loading</span></div>
+            <div class="table-scroll">
+              <table class="project-table">
+                <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Priority</th><th scope="col">Next milestone</th></tr></thead>
+                <tbody id="project-rows"><tr><td colspan="4" class="empty loading-shimmer">Loading project records.</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <div class="stack">
+            <section class="panel" id="tasks" aria-labelledby="tasks-title">
+              <div class="panel-head"><h3 class="panel-title" id="tasks-title">Task list</h3><span class="panel-meta" id="task-count">Loading</span></div>
+              <div class="task-list" id="task-rows"><p class="empty loading-shimmer">Loading task records.</p></div>
+            </section>
+            <section class="panel" aria-labelledby="decisions-title">
+              <div class="panel-head"><h3 class="panel-title" id="decisions-title">Decision log</h3><span class="panel-meta" id="decision-count">Loading</span></div>
+              <div id="decision-rows"><p class="empty loading-shimmer">Loading decision records.</p></div>
+            </section>
+          </div>
+          <section class="panel briefing-panel" id="briefing" aria-labelledby="briefing-title">
+            <div class="panel-head"><div><p class="caption-4">On demand, from current records</p><h3 class="panel-title" id="briefing-title">Today's briefing</h3></div><span class="panel-meta" id="briefing-date">Loading</span></div>
+            <div class="briefing-copy loading-shimmer" id="briefing-copy" aria-live="polite">Preparing briefing from local files.</div>
+            <p class="data-footnote">Sources: data/projects.json, data/tasks.json, data/decisions.md</p>
+          </section>
+          <section class="panel" aria-labelledby="activity-title">
+            <div class="panel-head"><h3 class="panel-title" id="activity-title">Recent activity</h3><span class="panel-meta">Not tracked</span></div>
+            <div class="empty"><strong>No activity log is available.</strong>This means activity is not recorded here, not that nothing happened.</div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="tagline" aria-labelledby="tagline-title">
+      <div class="wrap tagline-inner">
+        <p class="section-kicker">A clearer starting point</p>
+        <h2 id="tagline-title"><span class="tagline-line" data-reveal="Know what is recorded.">Know what is recorded.</span><span class="tagline-line" data-reveal="See what needs attention.">See what needs attention.</span></h2>
+      </div>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <p class="section-kicker">Useful, not noisy</p>
+        <h2 class="heading-3" id="benefits-title">A better view of the work already captured.</h2>
+        <div class="benefit-list">
+          <article class="benefit"><span class="benefit-index">01 / PROJECTS</span><h3 class="heading-5">See what is known.</h3><p>Review every registered project with its recorded status, priority, and next milestone. Missing details stay marked as unknown.</p></article>
+          <article class="benefit"><span class="benefit-index">02 / TASKS</span><h3 class="heading-5">Find the next step.</h3><p>Keep task status and due dates in view when they are present in your task register.</p></article>
+          <article class="benefit"><span class="benefit-index">03 / MEMORY</span><h3 class="heading-5">Keep memory deliberate.</h3><p>Persistent memory is handled through the AEGIS CLI and requires your approval before each save.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="about" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="section-kicker">How AEGIS works</p>
+        <h2 class="heading-3" id="how-title">Three steps from records to priorities.</h2>
+        <div class="steps">
+          <article class="step"><span class="step-no">01</span><div><h3>Read the workspace</h3><p>AEGIS reads the local project, task, and decision files already in use.</p></div></article>
+          <article class="step"><span class="step-no">02</span><div><h3>Separate facts from gaps</h3><p>Recorded values stay distinct from details that have not been confirmed.</p></div></article>
+          <article class="step"><span class="step-no">03</span><div><h3>Choose what comes next</h3><p>Use the briefing to decide what to confirm or work on. AEGIS does not invent progress.</p></div></article>
+        </div>
+        <div class="trust" style="margin-top:40px">
+          <span class="section-kicker">Evidence, not promises</span>
+          <p id="evidence-line">This dashboard is loading the current registry counts. No customer quotes or external usage claims are included.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <p class="section-kicker">Questions</p>
+        <h2 class="heading-3" id="faq-title">What this dashboard does and does not do.</h2>
+        <div class="faq-list">
+          <details><summary>Which files does the dashboard read?</summary><p>It reads data/projects.json, data/tasks.json, and data/decisions.md from this AEGIS workspace.</p></details>
+          <details><summary>Can I edit records from this page?</summary><p>No. This page is read only. Use the AEGIS CLI for an explicitly requested project or task change.</p></details>
+          <details><summary>How do I refresh what I see?</summary><p>Use Refresh records. The page reloads the current local registries without writing to them.</p></details>
+          <details><summary>Does this page show saved memory?</summary><p>No. Memory search and approval remain available through the local AEGIS CLI. This page does not query or change the memory database.</p></details>
+          <details><summary>Where does the data go?</summary><p>The server listens on this computer only and serves the dashboard from the local AEGIS workspace. The page uses no remote scripts, fonts, or data services.</p></details>
+          <details><summary>Why are some project details unknown?</summary><p>The dashboard displays what the registry contains. It does not infer project health, progress, owners, or deadlines from missing fields.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="wrap">
+        <p class="section-kicker">Start with what is recorded</p>
+        <h2 class="heading-3" id="final-title">Bring today's priorities into view.</h2>
+        <a class="button" href="#briefing">Show today's briefing</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row"><p>AEGIS local view. Read only. Records stay in this workspace.</p><p id="footer-date">Current workspace date</p></div>
+  </footer>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const text = (node, value) => { node.textContent = value; };
+    const pretty = (value) => {
+      if (value === null || value === undefined || value === "") return "Not recorded";
+      return String(value).replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+    };
+    const dateLabel = (iso) => {
+      const date = new Date(`${iso}T12:00:00`);
+      return Number.isNaN(date.getTime()) ? "Date not recorded" : new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric" }).format(date);
+    };
+    function node(tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (value !== undefined) element.textContent = value;
+      return element;
+    }
+    function renderProjects(records) {
+      const target = $("#project-rows");
+      target.replaceChildren();
+      text($("#project-count"), `${records.length} records`);
+      if (!records.length) {
+        const row = node("tr");
+        const cell = node("td", "empty", "No projects are recorded in data/projects.json.");
+        cell.colSpan = 4; row.append(cell); target.append(row); return;
+      }
+      for (const item of records) {
+        const row = node("tr");
+        const nameCell = node("td");
+        nameCell.append(node("span", "project-name", item.name || "Unnamed project"));
+        nameCell.append(node("span", "project-id", item.id || "Project ID not recorded"));
+        const statusCell = node("td");
+        const status = node("span", `pill${item.status === "needs_review" ? " pill-review" : ""}`, pretty(item.status));
+        statusCell.append(status);
+        row.append(nameCell, statusCell, node("td", "", pretty(item.priority)), node("td", "", pretty(item.next_milestone)));
+        target.append(row);
+      }
+    }
+    function renderTasks(records) {
+      const target = $("#task-rows");
+      target.replaceChildren();
+      text($("#task-count"), `${records.length} records`);
+      if (!records.length) {
+        const empty = node("div", "empty");
+        empty.append(node("strong", "", "No tasks are recorded yet."));
+        empty.append(document.createTextNode("Add a task through the AEGIS CLI when you are ready."));
+        target.append(empty); return;
+      }
+      for (const item of records) {
+        const row = node("article", "task-item");
+        const details = node("div");
+        details.append(node("div", "task-title", item.title || "Untitled task"));
+        details.append(node("div", "task-meta", `${pretty(item.status)} · ${pretty(item.priority)}`));
+        row.append(details, node("span", "pill", item.due_date || "No due date"));
+        target.append(row);
+      }
+    }
+    function renderDecisions(records) {
+      const target = $("#decision-rows");
+      target.replaceChildren();
+      text($("#decision-count"), `${records.length} recorded`);
+      if (!records.length) {
+        const empty = node("div", "empty");
+        empty.append(node("strong", "", "No formal decisions recorded."));
+        empty.append(document.createTextNode("The decision log has no confirmed entries."));
+        target.append(empty); return;
+      }
+      const list = node("ul", "empty");
+      for (const decision of records) list.append(node("li", "", decision));
+      target.append(list);
+    }
+    function renderBriefing(value) {
+      const box = $("#briefing-copy");
+      box.classList.remove("loading-shimmer");
+      box.textContent = value.replace(/^- /gm, "• ");
+    }
+    function setError(message) {
+      $("#load-status").classList.add("error-message");
+      text($("#load-status"), message);
+      for (const selector of ["#project-rows", "#task-rows", "#decision-rows", "#briefing-copy"]) {
+        const target = $(selector);
+        target.classList.remove("loading-shimmer");
+        if (selector === "#project-rows") {
+          const row = node("tr"); const cell = node("td", "empty", "Workspace data could not be loaded.");
+          cell.colSpan = 4; row.append(cell); target.replaceChildren(row);
+        } else text(target, "Workspace data could not be loaded.");
+      }
+    }
+    async function loadWorkspace() {
+      const button = $("#refresh");
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      text($("#load-status"), "Reading the workspace records.");
+      $("#load-status").classList.remove("error-message");
+      try {
+        const response = await fetch("/api/overview", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Local data request failed with status ${response.status}.`);
+        const data = await response.json();
+        if (data.error) throw new Error(data.error);
+        renderProjects(data.projects);
+        renderTasks(data.tasks);
+        renderDecisions(data.decisions);
+        renderBriefing(data.briefing);
+        const { projects, tasks, decisions } = data.counts;
+        text($("#snapshot-stats").children[0].querySelector("strong"), String(projects));
+        text($("#snapshot-stats").children[1].querySelector("strong"), String(tasks));
+        text($("#snapshot-stats").children[2].querySelector("strong"), String(decisions));
+        for (const stat of $("#snapshot-stats").children) stat.classList.remove("loading-shimmer");
+        text($("#proof-line"), `${projects} project records · ${tasks} task records · ${decisions} formal decisions`);
+        text($("#snapshot-note"), projects ? `${projects} projects are listed. Their current status and milestones appear below exactly as recorded.` : "No project records are available yet.");
+        text($("#evidence-line"), `The current files list ${projects} projects, ${tasks} tasks, and ${decisions} formal decisions. Counts describe records, not completed work.`);
+        text($("#briefing-date"), dateLabel(data.date));
+        text($("#refreshed-at"), `View refreshed ${new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit" }).format(new Date())}`);
+        text($("#footer-date"), `Workspace date ${dateLabel(data.date)}`);
+        text($("#load-status"), "Workspace records loaded. This page has not changed them.");
+      } catch (error) {
+        setError(`The local records could not be loaded. ${error.message}`);
+      } finally {
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+      }
+    }
+    $("#refresh").addEventListener("click", loadWorkspace);
+    loadWorkspace();
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (const line of document.querySelectorAll("[data-reveal]")) {
+      const label = line.dataset.reveal;
+      line.setAttribute("aria-label", label);
+      line.setAttribute("aria-hidden", "true");
+      line.replaceChildren();
+      label.split(" ").forEach((word, index) => {
+        const span = node("span", "reveal-word", word);
+        span.style.transitionDelay = `${Math.min(index * 60, 400)}ms`;
+        line.append(span);
+      });
+      if (reducedMotion) {
+        line.querySelectorAll(".reveal-word").forEach((word) => word.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          }
+        }, { threshold: .6 });
+        line.querySelectorAll(".reveal-word").forEach((word) => observer.observe(word));
+      }
+    }
+  </script>
+</body>
+</html>

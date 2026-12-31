@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & Environment
+.env
+.env.*
+*.pem
+*.key
+
+# AEGIS Local Memory, Databases & Runtime Artifacts
+memory/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+AEGIS/logs/*
+!AEGIS/logs/.gitkeep
+AEGIS/reports/*
+!AEGIS/reports/.gitkeep
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

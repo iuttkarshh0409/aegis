@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-24T16:02:06+00:00",
+  "projects": [
+    {
+      "id": "project-discipline-engine",
+      "name": "Project Discipline Engine",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: Discipline Engine\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: February 2026\nBuild: 3 Weeks\nType: Decision Intelligence Engine\nScale: Medium\nDescription: A decision intelligence platform that models projects as Directed Acyclic Graphs (DAGs) to recommend the most impactful next action. By combining Critical Path Method analysis, heuristic task scoring, velocity tracking, and probabilistic risk estimation, PDE shifts project management from simple task tracking to engineering-driven execution planning.\nHighlights: Critical Path Method; DAG Engine; Risk Analytics; AI Strategy Advisor\nTechnologies: python, fastapi, react, sqlmodel, pytest, loguru, mermaid, gemini-ai\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/discipline-engine; Live: https://discipline-engine.netlify.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:06+00:00",
+      "source": "starter entry; user confirmation required",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:06+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: Discipline Engine\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: February 2026\nBuild: 3 Weeks\nType: Decision Intelligence Engine\nScale: Medium\nDescription: A decision intelligence platform that models projects as Directed Acyclic Graphs (DAGs) to recommend the most impactful next action. By combining Critical Path Method analysis, heuristic task scoring, velocity tracking, and probabilistic risk estimation, PDE shifts project management from simple task tracking to engineering-driven execution planning.\nHighlights: Critical Path Method; DAG Engine; Risk Analytics; AI Strategy Advisor\nTechnologies: python, fastapi, react, sqlmodel, pytest, loguru, mermaid, gemini-ai\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/discipline-engine; Live: https://discipline-engine.netlify.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "research-analyzer",
+      "name": "Research Analyzer",
+      "status": "needs_review",
+      "priority": "unknown",
+      "summary": "Project record seeded from prior project context; verify scope and current state.",
+      "next_milestone": null,
+      "last_verified_at": null,
+      "source": "starter entry; user confirmation required"
+    },
+    {
+      "id": "libris",
+      "name": "Libris",
+      "status": "needs_review",
+      "priority": "unknown",
+      "summary": "Project record seeded from prior project context; verify scope and current state.",
+      "next_milestone": null,
+      "last_verified_at": null,
+      "source": "starter entry; user confirmation required"
+    },
+    {
+      "id": "ghosttab",
+      "name": "GhostTab",
+      "status": "needs_review",
+      "priority": "unknown",
+      "summary": "Project record seeded from prior project context; verify scope and current state.",
+      "next_milestone": null,
+      "last_verified_at": null,
+      "source": "starter entry; user confirmation required"
+    },
+    {
+      "id": "davv-digitization",
+      "name": "DAVV digitization system",
+      "status": "needs_review",
+      "priority": "unknown",
+      "summary": "Project record seeded from prior project context; verify scope and current state.",
+      "next_milestone": null,
+      "last_verified_at": null,
+      "source": "starter entry; user confirmation required"
+    },
+    {
+      "id": "project-devlens",
+      "name": "DevLens",
+      "status": "★ FLAGSHIP",
+      "priority": "unknown",
+      "summary": "Portfolio title: DevLens\nPortfolio status: ★ FLAGSHIP\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: July 2026\nBuild: 4 Weeks\nType: GitHub App\nScale: Large\nDescription: An AI-powered GitHub code review platform that audits repositories using native GitHub Checks, intelligent repository analysis, and automated engineering best-practice scoring. Built as a production-grade GitHub App with a modern developer tooling ecosystem.\nHighlights: GitHub App; VS Code Extension; CLI; REST API\nTechnologies: fastapi, python, github-app, github-api, github-checks, ai, webhooks, react, render\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/DevLens-v3; Live: https://github.com/apps/devlens-v3\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:02+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:02+00:00",
+          "changes": {
+            "status": "★ FLAGSHIP",
+            "summary": "Portfolio title: DevLens\nPortfolio status: ★ FLAGSHIP\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: July 2026\nBuild: 4 Weeks\nType: GitHub App\nScale: Large\nDescription: An AI-powered GitHub code review platform that audits repositories using native GitHub Checks, intelligent repository analysis, and automated engineering best-practice scoring. Built as a production-grade GitHub App with a modern developer tooling ecosystem.\nHighlights: GitHub App; VS Code Extension; CLI; REST API\nTechnologies: fastapi, python, github-app, github-api, github-checks, ai, webhooks, react, render\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/DevLens-v3; Live: https://github.com/apps/devlens-v3\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-workledger",
+      "name": "WorkLedger",
+      "status": "IN PRODUCTION",
+      "priority": "unknown",
+      "summary": "Portfolio title: WorkLedger\nPortfolio status: IN PRODUCTION\nPortfolio year: 2026\nCategory: ADVANCED\nBuild: Ongoing\nType: Engineering Management Platform\nScale: Large\nDescription: A production-grade intern and project management platform engineered for modern software teams. WorkLedger combines PostgreSQL, React, Express, repository-service architecture, observability tooling, performance optimization, and role-based workflows to manage contributors, milestones, assignments, reviews, analytics, and engineering operations through a clean, scalable architecture.\nHighlights: PostgreSQL; Neon Database; Vercel Deployment; Role-Based Access\nTechnologies: react, typescript, vite, express, postgresql, neon, drizzle, nodejs, vercel\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/WorkLedger; Live: https://work-ledger-eight.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:02+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:02+00:00",
+          "changes": {
+            "status": "IN PRODUCTION",
+            "summary": "Portfolio title: WorkLedger\nPortfolio status: IN PRODUCTION\nPortfolio year: 2026\nCategory: ADVANCED\nBuild: Ongoing\nType: Engineering Management Platform\nScale: Large\nDescription: A production-grade intern and project management platform engineered for modern software teams. WorkLedger combines PostgreSQL, React, Express, repository-service architecture, observability tooling, performance optimization, and role-based workflows to manage contributors, milestones, assignments, reviews, analytics, and engineering operations through a clean, scalable architecture.\nHighlights: PostgreSQL; Neon Database; Vercel Deployment; Role-Based Access\nTechnologies: react, typescript, vite, express, postgresql, neon, drizzle, nodejs, vercel\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/WorkLedger; Live: https://work-ledger-eight.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-alumconnect",
+      "name": "AlumConnect",
+      "status": "IN PRODUCTION",
+      "priority": "unknown",
+      "summary": "Portfolio title: AlumConnect\nPortfolio status: IN PRODUCTION\nPortfolio year: 2025\nCategory: ADVANCED\nBuild: Ongoing\nType: Web Platform\nScale: Large\nDescription: A full-stack alumni networking and mentorship platform built with React, FastAPI, MongoDB Atlas, and Clerk Authentication. Enables alumni discovery, mentorship connections, role-based access, analytics dashboards, and cloud-native deployment.\nHighlights: Vercel + Render; MongoDB Atlas; Clerk Auth; REST API\nTechnologies: react, fastapi, python, mongodb-atlas, clerk, vercel, render, jwt\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/alumconnect-backend; Live: https://www.alumconnectiips.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:03+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:03+00:00",
+          "changes": {
+            "status": "IN PRODUCTION",
+            "summary": "Portfolio title: AlumConnect\nPortfolio status: IN PRODUCTION\nPortfolio year: 2025\nCategory: ADVANCED\nBuild: Ongoing\nType: Web Platform\nScale: Large\nDescription: A full-stack alumni networking and mentorship platform built with React, FastAPI, MongoDB Atlas, and Clerk Authentication. Enables alumni discovery, mentorship connections, role-based access, analytics dashboards, and cloud-native deployment.\nHighlights: Vercel + Render; MongoDB Atlas; Clerk Auth; REST API\nTechnologies: react, fastapi, python, mongodb-atlas, clerk, vercel, render, jwt\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/alumconnect-backend; Live: https://www.alumconnectiips.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-aquasentinel-indore",
+      "name": "AquaSentinel Indore",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: AquaSentinel Indore\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: June 2026\nBuild: 3 Weeks\nType: Environmental Intelligence Platform\nScale: Medium\nDescription: An AI-powered groundwater intelligence and municipal decision-support platform built for Indore. AquaSentinel combines machine learning forecasting, environmental telemetry, aquifer stress analysis, and automated intervention recommendations to help authorities monitor groundwater health and make data-driven policy decisions.\nHighlights: Machine Learning; Municipal Dashboard; Forecast Model; Risk Engine\nTechnologies: react, tailwindcss, flask, python, scikit-learn, recharts, framer-motion\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/aquasentinel-indore; Live: https://aquasentinel-indore.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:03+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:03+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: AquaSentinel Indore\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: June 2026\nBuild: 3 Weeks\nType: Environmental Intelligence Platform\nScale: Medium\nDescription: An AI-powered groundwater intelligence and municipal decision-support platform built for Indore. AquaSentinel combines machine learning forecasting, environmental telemetry, aquifer stress analysis, and automated intervention recommendations to help authorities monitor groundwater health and make data-driven policy decisions.\nHighlights: Machine Learning; Municipal Dashboard; Forecast Model; Risk Engine\nTechnologies: react, tailwindcss, flask, python, scikit-learn, recharts, framer-motion\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/aquasentinel-indore; Live: https://aquasentinel-indore.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-aeris-v2",
+      "name": "AERIS v2",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: AERIS v2\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: March 2026\nBuild: 12 Weeks\nType: Reliability Intelligence Engine\nScale: Medium\nDescription: An intelligence-driven reliability engine that transforms infrastructure failures into deterministic reliability signals. AERIS combines rule-based reasoning, drift analysis, severity escalation, and historical auditing to help engineers understand evolving system health instead of reacting to isolated incidents.\nHighlights: Drift Analysis; Logic Traces; Severity Engine; Observability\nTechnologies: python, fastapi, sqlite, rest-api, observability, analytics\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/aeris-v2\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:03+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:03+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: AERIS v2\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: RESEARCH\nCompleted: March 2026\nBuild: 12 Weeks\nType: Reliability Intelligence Engine\nScale: Medium\nDescription: An intelligence-driven reliability engine that transforms infrastructure failures into deterministic reliability signals. AERIS combines rule-based reasoning, drift analysis, severity escalation, and historical auditing to help engineers understand evolving system health instead of reacting to isolated incidents.\nHighlights: Drift Analysis; Logic Traces; Severity Engine; Observability\nTechnologies: python, fastapi, sqlite, rest-api, observability, analytics\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/aeris-v2\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-projectmind",
+      "name": "ProjectMind",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: ProjectMind\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: INTERMEDIATE\nCompleted: July 2026\nBuild: 2 Weeks\nType: AI Developer Tool\nScale: Small\nDescription: An AI-powered change impact and review obligation engine that analyzes code modifications to predict downstream review responsibilities before they become hidden defects. ProjectMind combines deterministic dependency analysis with structured LLM reasoning to generate actionable engineering review checklists.\nHighlights: CLI Application; Git Diff Analysis; LLM Assisted; Dependency Mapping\nTechnologies: python, fastapi, pydantic, google-gemini, click, pytest, uv\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/ProjectMind\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:03+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:03+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: ProjectMind\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: INTERMEDIATE\nCompleted: July 2026\nBuild: 2 Weeks\nType: AI Developer Tool\nScale: Small\nDescription: An AI-powered change impact and review obligation engine that analyzes code modifications to predict downstream review responsibilities before they become hidden defects. ProjectMind combines deterministic dependency analysis with structured LLM reasoning to generate actionable engineering review checklists.\nHighlights: CLI Application; Git Diff Analysis; LLM Assisted; Dependency Mapping\nTechnologies: python, fastapi, pydantic, google-gemini, click, pytest, uv\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/ProjectMind\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-whatsdue",
+      "name": "WhatsDue",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: WhatsDue\nPortfolio status: COMPLETE\nPortfolio year: 2024\nCategory: INTERMEDIATE\nCompleted: October 2024\nBuild: 3 Weeks\nType: Automation Tool\nScale: Small\nDescription: A productivity automation tool that schedules assignment reminders through WhatsApp using Flask, MySQL, Twilio's WhatsApp API, and scheduled background jobs. Designed to automate deadline tracking and notification delivery with minimal user interaction.\nHighlights: Twilio WhatsApp API; Cron Automation; Flask REST API; MySQL\nTechnologies: python, flask, mysql, twilio, cron, javascript, html5, css3\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/WhatsDueAIAgent\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:04+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:04+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: WhatsDue\nPortfolio status: COMPLETE\nPortfolio year: 2024\nCategory: INTERMEDIATE\nCompleted: October 2024\nBuild: 3 Weeks\nType: Automation Tool\nScale: Small\nDescription: A productivity automation tool that schedules assignment reminders through WhatsApp using Flask, MySQL, Twilio's WhatsApp API, and scheduled background jobs. Designed to automate deadline tracking and notification delivery with minimal user interaction.\nHighlights: Twilio WhatsApp API; Cron Automation; Flask REST API; MySQL\nTechnologies: python, flask, mysql, twilio, cron, javascript, html5, css3\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/WhatsDueAIAgent\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-orgsync",
+      "name": "OrgSync",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: OrgSync\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: ADVANCED\nCompleted: April 2026\nBuild: 4 Weeks\nType: Multi-Tenant SaaS Platform\nScale: Large\nDescription: A multi-tenant SaaS task management platform that enables multiple organizations to securely manage projects within a shared infrastructure. OrgSync implements tenant isolation, role-based access control, JWT authentication, Dockerized deployment, and complete task lifecycle management with activity auditing.\nHighlights: Multi-Tenant Architecture; JWT Authentication; Role-Based Access; Activity Audit Logs\nTechnologies: react, vite, nodejs, express, postgresql, jwt, docker, docker-compose, nginx\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/OrgSync; Live: https://org-sync-chi.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:04+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:04+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: OrgSync\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: ADVANCED\nCompleted: April 2026\nBuild: 4 Weeks\nType: Multi-Tenant SaaS Platform\nScale: Large\nDescription: A multi-tenant SaaS task management platform that enables multiple organizations to securely manage projects within a shared infrastructure. OrgSync implements tenant isolation, role-based access control, JWT authentication, Dockerized deployment, and complete task lifecycle management with activity auditing.\nHighlights: Multi-Tenant Architecture; JWT Authentication; Role-Based Access; Activity Audit Logs\nTechnologies: react, vite, nodejs, express, postgresql, jwt, docker, docker-compose, nginx\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/OrgSync; Live: https://org-sync-chi.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-farm-management-portal",
+      "name": "Farm Management Portal",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: Farm Management Portal\nPortfolio status: COMPLETE\nPortfolio year: 2025\nCategory: ADVANCED\nCompleted: September 2025\nBuild: 12 Weeks\nType: Backend Platform\nScale: Large\nDescription: A production-oriented backend platform for digital farm management, featuring JWT authentication, role-based access control, livestock lifecycle management, veterinary workflows, health record tracking, analytics dashboards, and a RESTful API architecture built with Flask and SQLAlchemy.\nHighlights: REST API; JWT Auth; RBAC; SQLAlchemy\nTechnologies: python, flask, sqlalchemy, sqlite, postgresql, jwt, bcrypt, pytest\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/backend_farm_management_portal\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:04+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:04+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: Farm Management Portal\nPortfolio status: COMPLETE\nPortfolio year: 2025\nCategory: ADVANCED\nCompleted: September 2025\nBuild: 12 Weeks\nType: Backend Platform\nScale: Large\nDescription: A production-oriented backend platform for digital farm management, featuring JWT authentication, role-based access control, livestock lifecycle management, veterinary workflows, health record tracking, analytics dashboards, and a RESTful API architecture built with Flask and SQLAlchemy.\nHighlights: REST API; JWT Auth; RBAC; SQLAlchemy\nTechnologies: python, flask, sqlalchemy, sqlite, postgresql, jwt, bcrypt, pytest\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/backend_farm_management_portal\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-swayam-sanchay",
+      "name": "Swayam-Sanchay",
+      "status": "ACTIVE",
+      "priority": "unknown",
+      "summary": "Portfolio title: Swayam-Sanchay\nPortfolio status: ACTIVE\nPortfolio year: 2026\nCategory: INTERMEDIATE\nBuild: Ongoing\nType: Personal Archive\nScale: Small\nDescription: A personal digital identity platform and engineering learning archive. Built intentionally using pure vanilla HTML, CSS variables, and zero heavy abstraction frameworks to ensure ultimate transparency, performance, and diagnostic clarity.\nHighlights: Zero Frameworks; Vercel Deployment; Canvas Animation; ES Modules\nTechnologies: vanilla-js, css-variables, canvas-api, html5, vite, vercel\nPortfolio links: GitHub: https://github.com/iuttkarshh0409; Live: https://swayam-sanchay.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:05+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:05+00:00",
+          "changes": {
+            "status": "ACTIVE",
+            "summary": "Portfolio title: Swayam-Sanchay\nPortfolio status: ACTIVE\nPortfolio year: 2026\nCategory: INTERMEDIATE\nBuild: Ongoing\nType: Personal Archive\nScale: Small\nDescription: A personal digital identity platform and engineering learning archive. Built intentionally using pure vanilla HTML, CSS variables, and zero heavy abstraction frameworks to ensure ultimate transparency, performance, and diagnostic clarity.\nHighlights: Zero Frameworks; Vercel Deployment; Canvas Animation; ES Modules\nTechnologies: vanilla-js, css-variables, canvas-api, html5, vite, vercel\nPortfolio links: GitHub: https://github.com/iuttkarshh0409; Live: https://swayam-sanchay.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-edurtc",
+      "name": "EduRTC",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: EduRTC\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: INTERMEDIATE\nCompleted: March 2026\nBuild: 2 Weeks\nType: Real-Time Collaboration Platform\nScale: Medium\nDescription: A real-time virtual classroom platform built around native WebRTC peer-to-peer communication. The system combines a FastAPI WebSocket signaling server with a React frontend to enable low-latency video conferencing, screen sharing, classroom chat, and collaborative remote learning.\nHighlights: Native WebRTC; WebSocket Signaling; P2P Chat; Screen Sharing\nTechnologies: react, vite, fastapi, python, webrtc, websockets, javascript\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/---WEBrtc---; Live: https://we-brtc.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:05+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:05+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: EduRTC\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: INTERMEDIATE\nCompleted: March 2026\nBuild: 2 Weeks\nType: Real-Time Collaboration Platform\nScale: Medium\nDescription: A real-time virtual classroom platform built around native WebRTC peer-to-peer communication. The system combines a FastAPI WebSocket signaling server with a React frontend to enable low-latency video conferencing, screen sharing, classroom chat, and collaborative remote learning.\nHighlights: Native WebRTC; WebSocket Signaling; P2P Chat; Screen Sharing\nTechnologies: react, vite, fastapi, python, webrtc, websockets, javascript\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/---WEBrtc---; Live: https://we-brtc.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-smart-academic-planner",
+      "name": "Smart Academic Planner",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: Smart Academic Planner\nPortfolio status: COMPLETE\nPortfolio year: 2025\nCategory: BEGINNER\nCompleted: 2025\nBuild: 2 Weeks\nType: Productivity Platform\nScale: Medium\nDescription: An intelligent academic planning platform that combines timetable management, attendance analytics, semester calendar generation, and predictive attendance modeling to help students optimize academic performance and maintain attendance requirements.\nHighlights: Attendance Analytics; Bunk Calculator; Google Calendar Export; Chart.js\nTechnologies: html5, css3, javascript, chart.js, local-storage\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/smart-academic-planner\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:05+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:05+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: Smart Academic Planner\nPortfolio status: COMPLETE\nPortfolio year: 2025\nCategory: BEGINNER\nCompleted: 2025\nBuild: 2 Weeks\nType: Productivity Platform\nScale: Medium\nDescription: An intelligent academic planning platform that combines timetable management, attendance analytics, semester calendar generation, and predictive attendance modeling to help students optimize academic performance and maintain attendance requirements.\nHighlights: Attendance Analytics; Bunk Calculator; Google Calendar Export; Chart.js\nTechnologies: html5, css3, javascript, chart.js, local-storage\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/smart-academic-planner\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-edusync",
+      "name": "EduSync",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: EduSync\nPortfolio status: COMPLETE\nPortfolio year: 2024\nCategory: INTERMEDIATE\nCompleted: December 2024\nBuild: 6 Weeks\nType: Mobile Application\nScale: Medium\nDescription: A React Native mobile application for lecture schedule management, attendance awareness, course organization, and offline timetable access. Built with a Node.js backend and MySQL to provide students with a centralized academic scheduling platform.\nHighlights: React Native; Offline Support; Lecture Timetable; Notifications\nTechnologies: react-native, nodejs, express, mysql, javascript\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/EduSync\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:05+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:05+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: EduSync\nPortfolio status: COMPLETE\nPortfolio year: 2024\nCategory: INTERMEDIATE\nCompleted: December 2024\nBuild: 6 Weeks\nType: Mobile Application\nScale: Medium\nDescription: A React Native mobile application for lecture schedule management, attendance awareness, course organization, and offline timetable access. Built with a Node.js backend and MySQL to provide students with a centralized academic scheduling platform.\nHighlights: React Native; Offline Support; Lecture Timetable; Notifications\nTechnologies: react-native, nodejs, express, mysql, javascript\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/EduSync\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-habit-cadence",
+      "name": "Habit Cadence",
+      "status": "COMPLETE",
+      "priority": "unknown",
+      "summary": "Portfolio title: Habit Cadence\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: ADVANCED\nCompleted: March 2026\nBuild: 8 Weeks\nType: Productivity Platform\nScale: Medium\nDescription: A full-stack productivity and habit tracking platform engineered around behavioral analytics rather than simple task completion. Habit Cadence combines FastAPI, React, Turso, and interactive visualizations to help users understand consistency, long-term trends, and personal performance through intelligent insights.\nHighlights: Behavior Analytics; Insight Engine; CSV Export; Edge Database\nTechnologies: react, vite, fastapi, python, tailwindcss, zustand, tanstack-query, recharts, turso, vercel\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/habit-cadence; Live: https://core-prime.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:06+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:06+00:00",
+          "changes": {
+            "status": "COMPLETE",
+            "summary": "Portfolio title: Habit Cadence\nPortfolio status: COMPLETE\nPortfolio year: 2026\nCategory: ADVANCED\nCompleted: March 2026\nBuild: 8 Weeks\nType: Productivity Platform\nScale: Medium\nDescription: A full-stack productivity and habit tracking platform engineered around behavioral analytics rather than simple task completion. Habit Cadence combines FastAPI, React, Turso, and interactive visualizations to help users understand consistency, long-term trends, and personal performance through intelligent insights.\nHighlights: Behavior Analytics; Insight Engine; CSV Export; Edge Database\nTechnologies: react, vite, fastapi, python, tailwindcss, zustand, tanstack-query, recharts, turso, vercel\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/habit-cadence; Live: https://core-prime.vercel.app/\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-anti-india-campaign-detection-system",
+      "name": "Anti-India Campaign Detection System",
+      "status": "EXPERIMENTAL",
+      "priority": "unknown",
+      "summary": "Portfolio title: Anti-India Campaign Detection System\nPortfolio status: EXPERIMENTAL\nPortfolio year: 2025\nCategory: INTERMEDIATE\nCompleted: September 2025\nBuild: 2 Weeks\nType: Security Dashboard\nScale: Medium\nDescription: An interactive MVP security dashboard for monitoring and analyzing coordinated anti-India digital campaigns. Demonstrates real-time content analysis workflows, keyword intelligence, sentiment scoring, threat visualization, and alert management using simulated data.\nHighlights: Threat Scoring; Sentiment Analysis; Chart.js; Live Dashboard\nTechnologies: html5, css3, javascript, chart.js\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/aic-detection-model\nSource: https://swayam-sanchay.vercel.app/projects",
+      "next_milestone": null,
+      "last_verified_at": "2026-11-24T16:02:06+00:00",
+      "source": "added by user",
+      "history": [
+        {
+          "updated_at": "2026-11-24T16:02:06+00:00",
+          "changes": {
+            "status": "EXPERIMENTAL",
+            "summary": "Portfolio title: Anti-India Campaign Detection System\nPortfolio status: EXPERIMENTAL\nPortfolio year: 2025\nCategory: INTERMEDIATE\nCompleted: September 2025\nBuild: 2 Weeks\nType: Security Dashboard\nScale: Medium\nDescription: An interactive MVP security dashboard for monitoring and analyzing coordinated anti-India digital campaigns. Demonstrates real-time content analysis workflows, keyword intelligence, sentiment scoring, threat visualization, and alert management using simulated data.\nHighlights: Threat Scoring; Sentiment Analysis; Chart.js; Live Dashboard\nTechnologies: html5, css3, javascript, chart.js\nPortfolio links: GitHub: https://github.com/iuttkarshh0409/aic-detection-model\nSource: https://swayam-sanchay.vercel.app/projects"
+          }
+        }
+      ]
+    }
+  ]
+}
